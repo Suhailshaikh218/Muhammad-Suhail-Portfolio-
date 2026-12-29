@@ -26,7 +26,7 @@ export function ProjectsSection() {
           className="text-center mb-16"
         >
           <span className="text-primary-500 dark:text-primary-400 font-medium mb-2 block">
-            What I've built
+            What I&apos;ve built
           </span>
           <h2 className="section-title">Featured Projects</h2>
           <p className="mt-4 text-dark-500 dark:text-dark-400 max-w-2xl mx-auto">

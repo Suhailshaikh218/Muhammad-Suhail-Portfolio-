@@ -83,7 +83,7 @@ export function HeroSection() {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-display leading-tight"
             >
-              <span className="block sm:inline">Hi, I'm{' '}</span>
+              <span className="block sm:inline">Hi, I&apos;m{' '}</span>
               <span className="gradient-text block sm:inline">Muhammad Suhail Shaikh</span>
             </motion.h1>
 

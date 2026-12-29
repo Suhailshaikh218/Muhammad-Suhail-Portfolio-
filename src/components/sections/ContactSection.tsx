@@ -47,14 +47,14 @@ export function ContactSection() {
         <motion.div initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.5 }} className="text-center mb-16">
           <span className="text-primary-500 dark:text-primary-400 font-medium mb-2 block">Get in touch</span>
           <h2 className="section-title">Contact Me</h2>
-          <p className="mt-4 text-dark-500 dark:text-dark-400 max-w-2xl mx-auto">Have a project in mind? I'd love to hear from you.</p>
+          <p className="mt-4 text-dark-500 dark:text-dark-400 max-w-2xl mx-auto">Have a project in mind? I&apos;d love to hear from you.</p>
         </motion.div>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
           <motion.div initial={{ opacity: 0, x: -50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.2 }} className="space-y-8">
             <div className="glass-card p-8">
-              <h3 className="text-2xl font-bold font-display mb-6">Let's Connect</h3>
-              <p className="text-dark-600 dark:text-dark-300 mb-8">I'm always open to discussing new projects or opportunities.</p>
+              <h3 className="text-2xl font-bold font-display mb-6">Let&apos;s Connect</h3>
+              <p className="text-dark-600 dark:text-dark-300 mb-8">I&apos;m always open to discussing new projects or opportunities.</p>
               <div className="space-y-4">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 rounded-xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center text-primary-500">
@@ -102,7 +102,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-2">Subject *</label>
-                  <input name="subject" value={formState.subject} onChange={handleChange} placeholder="What's this about?" required className="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-dark-200 dark:border-dark-700 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all" />
+                  <input name="subject" value={formState.subject} onChange={handleChange} placeholder="What&apos;s this about?" required className="w-full px-4 py-3 rounded-xl bg-white dark:bg-dark-800 border border-dark-200 dark:border-dark-700 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 outline-none transition-all" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-2">Message *</label>
