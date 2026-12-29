@@ -1,4 +1,17 @@
 import { NextResponse } from 'next/server'
+import { Resend } from 'resend'
+
+// HTML escape function to prevent XSS
+function escapeHtml(text: string): string {
+  const map: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  }
+  return text.replace(/[&<>"']/g, m => map[m])
+}
 
 export async function POST(request: Request) {
   try {
@@ -21,7 +34,17 @@ export async function POST(request: Request) {
       )
     }
 
-    // Log to console for now (you'll see messages in Vercel logs)
+    // Check if Resend API key is configured
+    const apiKey = process.env.RESEND_API_KEY
+    if (!apiKey) {
+      console.error('RESEND_API_KEY is not configured')
+      return NextResponse.json(
+        { error: 'Email service is not configured. Please contact directly at mmuhammadsuhail234@gmail.com' },
+        { status: 500 }
+      )
+    }
+
+    // Log to console for debugging
     console.log('═══════════════════════════════════════')
     console.log('NEW CONTACT FORM SUBMISSION')
     console.log('═══════════════════════════════════════')
@@ -29,39 +52,51 @@ export async function POST(request: Request) {
     console.log('From:', name)
     console.log('Email:', email)
     console.log('Subject:', subject)
-    console.log('Message:', message)
     console.log('═══════════════════════════════════════')
 
-    // TODO: Setup email service (Resend recommended)
-    // After deployment:
-    // 1. Sign up at https://resend.com (free tier: 100 emails/day)
-    // 2. Get API key
-    // 3. Add to Vercel environment variables: RESEND_API_KEY=re_xxxxx
-    // 4. Install: npm install resend
-    // 5. Uncomment code below:
+    // Escape user input for HTML
+    const safeName = escapeHtml(name)
+    const safeEmail = escapeHtml(email)
+    const safeSubject = escapeHtml(subject)
+    const safeMessage = escapeHtml(message).replace(/\n/g, '<br>')
 
-    /*
-    import { Resend } from 'resend'
-    const resend = new Resend(process.env.RESEND_API_KEY)
-
-    await resend.emails.send({
-      from: 'Portfolio Contact <onboarding@resend.dev>', // Use your verified domain
+    // Send email with Resend
+    const resend = new Resend(apiKey)
+    
+    const { error: resendError } = await resend.emails.send({
+      from: 'Portfolio Contact <onboarding@resend.dev>',
       to: 'mmuhammadsuhail234@gmail.com',
       replyTo: email,
       subject: `Portfolio Contact: ${subject}`,
       html: `
-        <h2>New Contact Form Submission</h2>
-        <p><strong>From:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <p><strong>Message:</strong></p>
-        <p>${message.replace(/\n/g, '<br>')}</p>
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9fafb; border-radius: 8px;">
+          <h2 style="color: #667eea; margin-bottom: 20px;">New Contact Form Submission</h2>
+          
+          <div style="background-color: white; padding: 20px; border-radius: 6px; margin-bottom: 10px;">
+            <p style="margin: 10px 0;"><strong style="color: #374151;">From:</strong> ${safeName}</p>
+            <p style="margin: 10px 0;"><strong style="color: #374151;">Email:</strong> <a href="mailto:${safeEmail}" style="color: #667eea;">${safeEmail}</a></p>
+            <p style="margin: 10px 0;"><strong style="color: #374151;">Subject:</strong> ${safeSubject}</p>
+          </div>
+          
+          <div style="background-color: white; padding: 20px; border-radius: 6px;">
+            <p style="margin: 0 0 10px 0;"><strong style="color: #374151;">Message:</strong></p>
+            <div style="color: #4b5563; line-height: 1.6;">${safeMessage}</div>
+          </div>
+          
+          <p style="color: #6b7280; font-size: 12px; margin-top: 20px; text-align: center;">
+            Sent from muhammadsuhail.cv contact form
+          </p>
+        </div>
       `,
     })
-    */
 
-    // For now, messages will appear in Vercel logs
-    // Go to: Vercel Dashboard → Your Project → Logs → Functions
+    if (resendError) {
+      console.error('Resend error:', resendError)
+      return NextResponse.json(
+        { error: 'Failed to send message. Please try again or email directly.' },
+        { status: 500 }
+      )
+    }
     
     return NextResponse.json(
       { 
@@ -73,7 +108,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Contact form error:', error)
     return NextResponse.json(
-      { error: 'Failed to send message. Please try again or email directly.' },
+      { error: 'Failed to send message. Please try again or email directly at mmuhammadsuhail234@gmail.com' },
       { status: 500 }
     )
   }

@@ -150,7 +150,7 @@ export default function VerifyPage() {
             </Link>
 
             <Link
-              href="/api/generate-cv"
+              href="/api/download-cv"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-dark-800 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-dark-600 rounded-full font-medium hover:border-primary-500 dark:hover:border-primary-500 transition-all"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

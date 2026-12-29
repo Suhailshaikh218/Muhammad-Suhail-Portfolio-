@@ -378,10 +378,11 @@ export async function GET() {
     const certs = [
       'Official Appointment Letter - Reporting Officer (YLP 2.0) | Combine Foundation | Aug 5, 2026',
       'Experience Letter - Youth Leader (YLP 1.0) | Combine Foundation | Aug 2026',
-      'Recommendation Letter | Combine Foundation (Muhammad Umar, Project Coordinator) | Aug 2026',
+      'Recommendation Letter | Combine Foundation (Muhammad Umar, Project Coordinator) | Apr 25, 2026',
       'Webinar Organiser & Speaker - Digital Health and Leadership | Combine Foundation | Apr 15, 2026',
-      'PITP Phase-II Certified Web Developer | MUET | Sep 2026',
-      'DigiSkills.pk Certification (DSTP 3.0) | DigiSkills.pk | May 2026'
+      'PITP Phase-II Certified Web Developer (12 Jan - 6 Mar 2026) | MUET | Mar 2026',
+      'DigiSkills.pk Freelancing Certification (DSTP 3.0 Batch 02) | DigiSkills.pk | Mar 2026',
+      'Certificate of Leadership, 6-Month Youth Leadership Program | Combine Foundation | 2026'
     ];
     
     certs.forEach(cert => {

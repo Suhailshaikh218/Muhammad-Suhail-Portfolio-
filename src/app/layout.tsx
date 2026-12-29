@@ -97,7 +97,6 @@ export const metadata: Metadata = {
     title: 'Muhammad Suhail Shaikh | Full-Stack Developer, AI Builder & Healthcare Professional',
     description: 'Official portfolio of Muhammad Suhail Shaikh — Full-Stack Developer, Agentic AI Builder, BSN Nursing Student, Reporting Officer (YLP 2.0) | Badin, Sindh, Pakistan',
     images: ['/og-image.jpg'],
-    creator: '@yourusername', // TODO: Update with actual Twitter handle
   },
   alternates: {
     canonical: 'https://muhammadsuhail.cv',
@@ -110,9 +109,6 @@ export const metadata: Metadata = {
     apple: [
       { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
     ],
-  },
-  verification: {
-    google: 'your-google-verification-code', // TODO: Add after Google Search Console setup
   },
   category: 'technology',
 }

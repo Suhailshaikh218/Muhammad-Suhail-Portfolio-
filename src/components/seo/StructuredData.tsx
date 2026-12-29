@@ -16,7 +16,7 @@ export function StructuredData() {
     name: 'Muhammad Suhail Shaikh',
     alternateName: 'Muhammad Suhail',
     url: baseUrl,
-    image: `${baseUrl}/images/muhammad-suhail-shaikh-profile.jpg`,
+    image: `${baseUrl}/images/profile/muhammad-suhail-shaikh.jpg`,
     jobTitle: [
       'Full-Stack Developer',
       'AI & Agentic Systems Builder',

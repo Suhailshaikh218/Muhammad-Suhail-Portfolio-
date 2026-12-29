@@ -50,7 +50,7 @@ function GlowingSphere() {
 
 // Floating particles
 function Particles({ count = 200 }) {
-  const mesh = useRef<THREE.Points>(null)
+  const mesh = useRef<THREE.InstancedMesh>(null)
   
   const particles = useMemo(() => {
     const temp = []

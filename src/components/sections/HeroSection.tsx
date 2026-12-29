@@ -144,7 +144,7 @@ export function HeroSection() {
             >
               <SocialLink href={personalInfo.social.github} icon="github" label="GitHub" />
               <SocialLink href={personalInfo.social.linkedin} icon="linkedin" label="LinkedIn" />
-              <SocialLink href={personalInfo.social.twitter} icon="twitter" label="Twitter" />
+              {personalInfo.social.twitter && <SocialLink href={personalInfo.social.twitter} icon="twitter" label="Twitter" />}
             </motion.div>
           </div>
         </div>

@@ -33,7 +33,7 @@ Key areas: Full-Stack Web Development · Agentic AI & GenAI · Healthcare & Clin
   social: {
     github: "https://github.com/Suhailshaikh218",
     linkedin: "https://www.linkedin.com/in/muhammad-suhail-shaikh-1866ab275",
-    twitter: "https://twitter.com/yourusername",
+    twitter: "",
     whatsapp: "https://wa.me/923171207940",
   },
   resume: "/resume.pdf", // [ADD YOUR RESUME PDF TO /public]
@@ -41,7 +41,7 @@ Key areas: Full-Stack Web Development · Agentic AI & GenAI · Healthcare & Clin
 
 export const stats = [
   { label: "Projects Built",       value: 4,  suffix: "+" },
-  { label: "Certificates & Awards", value: 6,  suffix: "" },
+  { label: "Certificates & Awards", value: 7,  suffix: "" },
   { label: "Years of Experience",  value: 2,  suffix: "+" },
   { label: "Leadership Programmes", value: 2, suffix: "" },
 ];
@@ -105,8 +105,8 @@ The platform was submitted for the 13th Shell Tameer Awards 2026 under the Techn
     image: "/images/projects/e-shifa-ai.jpg", // [ADD SCREENSHOT]
     video: "/videos/e-shifa-ai-preview.mp4",  // [ADD VIDEO PREVIEW]
     tags: ["Next.js", "FastAPI", "SQLModel", "PostgreSQL", "Gemini API", "TypeScript", "Tailwind CSS"],
-    liveUrl: "https://e-shifa.example.com",             // [UPDATE WITH LIVE URL]
-    githubUrl: "https://github.com/yourusername/e-shifa", // [UPDATE WITH GITHUB URL]
+    liveUrl: "",
+    githubUrl: "",
     featured: true,
     award: "Shell Tameer Awards 2026 — Technology Innovation",
   },
@@ -134,7 +134,7 @@ Stack: Next.js, FastAPI, PostgreSQL, Tailwind CSS, Gemini 2.5 Flash, TypeScript.
     image: "/images/projects/ylp2-hub.jpg",
     tags: ["Community", "Leadership", "Social Media", "Reporting"],
     liveUrl: "https://www.instagram.com/cf.pioneers.growth?avpt=MTFjNjJqd2o2NjUxZw==",
-    githubUrl: "#",
+    githubUrl: "",
     featured: false,
   },
   {
@@ -146,7 +146,7 @@ Stack: Next.js, FastAPI, PostgreSQL, Tailwind CSS, Gemini 2.5 Flash, TypeScript.
     image: "/images/projects/nhs-ebook.jpg",
     tags: ["Healthcare", "Publishing", "Education", "Design"],
     liveUrl: "https://suhailstar2003.gumroad.com/l/ccjwnv",
-    githubUrl: "#",
+    githubUrl: "",
     featured: false,
   },
   // Add more projects here by copying the structure above.
@@ -191,7 +191,7 @@ export const certificates: Certificate[] = [
     id: "recommendation-letter-cf",
     title: "Recommendation Letter — Combine Foundation",
     issuer: "Combine Foundation (Muhammad  Umar, Project Coordinator)",
-    date: "August 2026",
+    date: "April 25, 2026",
     image: "/images/certificates/recommendation-letter-cf.jpg",
     description:
       "Recommendation letter issued by Muhammad  Umar, Project Coordinator at Combine Foundation, in recognition of contributions during the Youth Leadership Program (YLP 1.0).",
@@ -211,21 +211,31 @@ export const certificates: Certificate[] = [
     id: "pitp-phase2",
     title: "PITP Phase-II Certified Web Developer",
     issuer: "Mehran University of Engineering and Technology (MUET)",
-    date: "September 2026",
+    date: "March 2026",
     image: "/images/certificates/pitp-phase2.jpg",
     description:
-      "Phase-II certification from the Pakistan IT Programme (PITP) conducted by MUET, covering advanced full-stack web development.",
+      "2-month Web Developer course (12 Jan to 6 Mar 2026) under the People's Information Technology Programme Phase-II, conducted by MUET.",
     category: "Technical/AI",
   },
   {
     id: "digiskills-dstp3",
-    title: "DigiSkills.pk Certification (DSTP 3.0)",
+    title: "DigiSkills.pk Certification (DSTP 3.0 Batch 02)",
     issuer: "DigiSkills.pk",
-    date: "May 2026",
+    date: "March 2026",
     image: "/images/certificates/digiskills-dstp3.jpg",
     description:
-      "Digital skills certification under DSTP 3.0 from DigiSkills.pk, covering digital literacy, freelancing, and professional communication.",
+      "Freelancing course certification under DSTP 3.0 Batch 02 from DigiSkills.pk.",
     category: "Technical/AI",
+  },
+  {
+    id: "ylp1-completion",
+    title: "Certificate of Leadership, 6-Month Youth Leadership Program",
+    issuer: "Combine Foundation",
+    date: "2026",
+    image: "/images/certificates/ylp1-completion-certificate.jpg",
+    description:
+      "Certificate of Leadership for completing the 6-month Youth Leadership Program (YLP 1.0) at Combine Foundation.",
+    category: "Leadership",
   },
   // Add more certificates here.
 ];
