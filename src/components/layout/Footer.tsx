@@ -63,7 +63,7 @@ export function Footer() {
         <div className="my-8 h-px bg-gradient-to-r from-transparent via-dark-300 dark:via-dark-700 to-transparent" />
 
         {/* Copyright and back to top */}
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
           <p className="text-sm text-dark-500 dark:text-dark-400">
             &copy; {currentYear} {personalInfo.name}. All rights reserved.
           </p>

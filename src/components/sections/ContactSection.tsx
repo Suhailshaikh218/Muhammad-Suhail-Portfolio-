@@ -50,26 +50,26 @@ export function ContactSection() {
           <p className="mt-4 text-dark-500 dark:text-dark-400 max-w-2xl mx-auto">Have a project in mind? I&apos;d love to hear from you.</p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          <motion.div initial={{ opacity: 0, x: -50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.2 }} className="space-y-8">
-            <div className="glass-card p-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 max-w-6xl mx-auto">
+          <motion.div initial={{ opacity: 0, x: -50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.2 }} className="space-y-8 mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="glass-card p-8 text-center lg:text-left">
               <h3 className="text-2xl font-bold font-display mb-6">Let&apos;s Connect</h3>
               <p className="text-dark-600 dark:text-dark-300 mb-8">I&apos;m always open to discussing new projects or opportunities.</p>
               <div className="space-y-4">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center text-primary-500">
+                <div className="flex items-center gap-4 justify-center lg:justify-start">
+                  <div className="w-12 h-12 rounded-xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center text-primary-500 flex-shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                   </div>
-                  <div>
+                  <div className="text-left">
                     <p className="text-sm text-dark-500 dark:text-dark-400">Email</p>
-                    <a href={`mailto:${personalInfo.email}`} className="font-medium text-dark-700 dark:text-dark-200 hover:text-primary-500">{personalInfo.email}</a>
+                    <a href={`mailto:${personalInfo.email}`} className="font-medium text-dark-700 dark:text-dark-200 hover:text-primary-500 break-all">{personalInfo.email}</a>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center text-primary-500">
+                <div className="flex items-center gap-4 justify-center lg:justify-start">
+                  <div className="w-12 h-12 rounded-xl bg-primary-500/10 dark:bg-primary-500/20 flex items-center justify-center text-primary-500 flex-shrink-0">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /></svg>
                   </div>
-                  <div>
+                  <div className="text-left">
                     <p className="text-sm text-dark-500 dark:text-dark-400">Location</p>
                     <p className="font-medium text-dark-700 dark:text-dark-200">{personalInfo.location}</p>
                   </div>
@@ -77,7 +77,7 @@ export function ContactSection() {
               </div>
               <div className="mt-8 pt-8 border-t border-dark-200 dark:border-dark-700">
                 <h4 className="font-semibold mb-4">Follow Me</h4>
-                <div className="flex gap-4">
+                <div className="flex gap-4 justify-center lg:justify-start">
                   <SocialLink href={personalInfo.social.github} icon="github" />
                   <SocialLink href={personalInfo.social.linkedin} icon="linkedin" />
                   {personalInfo.social.twitter && <SocialLink href={personalInfo.social.twitter} icon="twitter" />}
@@ -87,7 +87,7 @@ export function ContactSection() {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, x: 50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.3 }}>
+          <motion.div initial={{ opacity: 0, x: 50 }} animate={isInView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.5, delay: 0.3 }} className="mx-auto w-full max-w-xl lg:max-w-none">
             <form onSubmit={handleSubmit} className="glass-card p-8">
               <div className="space-y-6">
                 <div className="grid sm:grid-cols-2 gap-6">
