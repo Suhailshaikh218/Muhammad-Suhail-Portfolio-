@@ -80,7 +80,7 @@ export function ContactSection() {
                 <div className="flex gap-4">
                   <SocialLink href={personalInfo.social.github} icon="github" />
                   <SocialLink href={personalInfo.social.linkedin} icon="linkedin" />
-                  <SocialLink href={personalInfo.social.twitter} icon="twitter" />
+                  {personalInfo.social.twitter && <SocialLink href={personalInfo.social.twitter} icon="twitter" />}
                   <SocialLink href={personalInfo.social.whatsapp} icon="whatsapp" />
                 </div>
               </div>

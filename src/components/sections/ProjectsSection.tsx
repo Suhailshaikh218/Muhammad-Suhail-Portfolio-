@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { projects, type Project } from '@/data/content'
 
@@ -72,6 +72,7 @@ export function ProjectsSection() {
 function ProjectCard({ project, index, isInView }: { project: Project; index: number; isInView: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null)
   const [isHovered, setIsHovered] = useState(false)
+  const [imageExists, setImageExists] = useState(false)
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -84,6 +85,16 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
     stiffness: 300,
     damping: 30,
   })
+
+  // Check if image exists
+  useEffect(() => {
+    if (project.image) {
+      const img = new Image()
+      img.onload = () => setImageExists(true)
+      img.onerror = () => setImageExists(false)
+      img.src = project.image
+    }
+  }, [project.image])
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!cardRef.current) return
@@ -124,15 +135,30 @@ function ProjectCard({ project, index, isInView }: { project: Project; index: nu
       >
         {/* Project image */}
         <div className="relative h-48 md:h-56 overflow-hidden">
-          {/* Placeholder gradient */}
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 via-accent-500/20 to-primary-500/20" />
-          
-          {/* Project image placeholder */}
-          <div className="absolute inset-0 flex items-center justify-center bg-dark-100 dark:bg-dark-800">
-            <svg className="w-16 h-16 text-dark-300 dark:text-dark-600 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
+          {imageExists ? (
+            <>
+              {/* Actual project image */}
+              <img 
+                src={project.image} 
+                alt={project.title}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              {/* Gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 via-accent-500/20 to-primary-500/20" />
+            </>
+          ) : (
+            <>
+              {/* Placeholder gradient */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 via-accent-500/20 to-primary-500/20" />
+              
+              {/* Project image placeholder */}
+              <div className="absolute inset-0 flex items-center justify-center bg-dark-100 dark:bg-dark-800">
+                <svg className="w-16 h-16 text-dark-300 dark:text-dark-600 opacity-40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </>
+          )}
 
           {/* Hover overlay with video preview placeholder */}
           <motion.div

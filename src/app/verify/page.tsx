@@ -2,8 +2,8 @@ import { personalInfo } from '@/data/content'
 import Link from 'next/link'
 
 export const metadata = {
-  title: 'CV Verification | Muhammad Suhail Shaikh',
-  description: 'Verify the authenticity of Muhammad Suhail Shaikh\'s CV and credentials',
+  title: 'Profile & Credentials | Muhammad Suhail Shaikh',
+  description: 'View the professional profile and credentials of Muhammad Suhail Shaikh',
 }
 
 export default function VerifyPage() {
@@ -13,30 +13,30 @@ export default function VerifyPage() {
         {/* Verification Card */}
         <div className="glass-card p-8 md:p-12 text-center bg-white/95 dark:bg-dark-900/95 backdrop-blur-xl">
           {/* Success Icon */}
-          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-green-500/20 flex items-center justify-center">
-            <svg className="w-12 h-12 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-primary-500/20 flex items-center justify-center">
+            <svg className="w-12 h-12 text-primary-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
           </div>
 
           {/* Title */}
           <h1 className="text-3xl md:text-4xl font-bold font-display mb-4 text-gray-900 dark:text-white">
-            ✓ CV Verified
+            Professional Profile
           </h1>
 
           <p className="text-lg text-gray-600 dark:text-gray-300 mb-8">
-            This CV belongs to <span className="font-bold text-primary-600 dark:text-primary-400">Muhammad Suhail Shaikh</span> and has been verified as authentic.
+            This page provides professional credentials for <span className="font-bold text-primary-600 dark:text-primary-400">Muhammad Suhail Shaikh</span>.
           </p>
 
-          {/* Verification Details */}
+          {/* Profile Details */}
           <div className="bg-gray-50 dark:bg-dark-800 rounded-lg p-6 mb-8 text-left">
-            <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Verification Details</h2>
+            <h2 className="text-xl font-bold mb-4 text-gray-900 dark:text-white">Profile Information</h2>
             
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
@@ -46,9 +46,9 @@ export default function VerifyPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
@@ -58,9 +58,9 @@ export default function VerifyPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
@@ -70,9 +70,9 @@ export default function VerifyPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
@@ -82,9 +82,9 @@ export default function VerifyPage() {
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center flex-shrink-0 mt-0.5">
                   <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
                 <div className="flex-1">
@@ -92,24 +92,12 @@ export default function VerifyPage() {
                   <p className="text-gray-600 dark:text-gray-300">{personalInfo.location}</p>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-full bg-green-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                  </svg>
-                </div>
-                <div className="flex-1">
-                  <p className="font-semibold text-gray-900 dark:text-white">Verification Date:</p>
-                  <p className="text-gray-600 dark:text-gray-300">{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                </div>
-              </div>
             </div>
           </div>
 
           {/* Social Links */}
           <div className="mb-8">
-            <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Verify on Professional Networks</h3>
+            <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-white">Connect on Professional Networks</h3>
             <div className="flex justify-center gap-4">
               <a
                 href={personalInfo.social.linkedin}
@@ -163,7 +151,7 @@ export default function VerifyPage() {
 
         {/* Footer Note */}
         <p className="text-center text-white/80 text-sm mt-6">
-          This verification page confirms the authenticity of the CV. For any inquiries, please contact via email or LinkedIn.
+          For inquiries, please contact via email or LinkedIn.
         </p>
       </div>
     </div>

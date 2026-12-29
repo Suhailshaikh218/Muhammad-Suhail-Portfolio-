@@ -213,6 +213,9 @@ export async function GET() {
     
     y += 3;
     
+    // Check if we need to fit everything on one page
+    // If content goes beyond page, we'll reduce spacing slightly
+    
     // Education - compact
     doc.setFillColor(purple[0], purple[1], purple[2]);
     doc.rect(margin, y, contentWidth, 6, 'F');
@@ -221,62 +224,29 @@ export async function GET() {
     doc.setFont('helvetica', 'bold');
     doc.text('EDUCATION', margin + 2, y + 4);
     
-    y += 9;
+    y += 8;
     doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
+    doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
     doc.text('AI Engineering & Full-Stack Development', margin, y);
     doc.setTextColor(100, 100, 100);
-    doc.setFontSize(7.5);
+    doc.setFontSize(7);
     doc.setFont('helvetica', 'italic');
-    doc.text('GIAIC / Panaversity AI Agent Factory | Feb 2024 - Jul 2026', margin, y + 3.5);
+    doc.text('GIAIC / Panaversity | Feb 2024 - Jul 2026', margin, y + 3);
     
-    y += 7;
+    y += 6;
     doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.text('BSN Generic (4th Semester)', margin, y);
-    doc.setTextColor(100, 100, 100);
-    doc.setFontSize(7.5);
-    doc.setFont('helvetica', 'italic');
-    doc.text('BINAHS (LUMHS-affiliated) | Apr 2025 - Present', margin, y + 3.5);
-    
-    y += 9;
-    
-    // Footer with QR Code - bottom of page 1
-    const footerY = pageHeight - 25;
-    
-    // Light background
-    doc.setFillColor(250, 250, 250);
-    doc.rect(0, footerY, pageWidth, 25, 'F');
-    
-    // QR Code
-    const qrDataURL = generateQRCode();
-    doc.addImage(qrDataURL, 'PNG', margin, footerY + 3, 18, 18);
-    
-    // Footer text
-    doc.setTextColor(60, 60, 60);
     doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
-    doc.text('Scan to Verify', margin + 22, footerY + 8);
-    
+    doc.text('BSN Generic (4th Sem)', margin, y);
+    doc.setTextColor(100, 100, 100);
     doc.setFontSize(7);
-    doc.setFont('helvetica', 'normal');
-    doc.text('Visit muhammadsuhail.cv/verify', margin + 22, footerY + 12);
-    doc.text('Generated: ' + new Date().toLocaleDateString(), margin + 22, footerY + 16);
+    doc.setFont('helvetica', 'italic');
+    doc.text('BINAHS (LUMHS) | Apr 2025 - Present', margin, y + 3);
     
-    // Social links - right side
-    doc.setFontSize(7);
-    doc.text('LinkedIn: muhammad-suhail-shaikh-1866ab275', pageWidth - margin - 70, footerY + 8);
-    doc.text('GitHub: github.com/Suhailshaikh218', pageWidth - margin - 70, footerY + 12);
-    doc.text('Email: mmuhammadsuhail234@gmail.com', pageWidth - margin - 70, footerY + 16);
+    y += 7;
     
-    // ========== PAGE 2 ==========
-    
-    doc.addPage();
-    y = 15;
-    
-    // Projects
+    // Projects - very compact
     doc.setFillColor(purple[0], purple[1], purple[2]);
     doc.rect(margin, y, contentWidth, 6, 'F');
     doc.setTextColor(255, 255, 255);
@@ -284,143 +254,83 @@ export async function GET() {
     doc.setFont('helvetica', 'bold');
     doc.text('FEATURED PROJECTS', margin + 2, y + 4);
     
-    y += 9;
-    
-    // Project 1: E-Shifa AI
+    y += 8;
     doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
+    doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
     doc.text('E-Shifa AI', margin, y);
-    
-    y += 4;
     doc.setTextColor(40, 40, 40);
-    doc.setFontSize(7.5);
+    doc.setFontSize(7);
     doc.setFont('helvetica', 'normal');
-    const proj1Desc = doc.splitTextToSize('Multi-lingual AI-operated healthcare triage, nurse dispatch, and clinical workflow platform. Built with Next.js, FastAPI, SQLModel, PostgreSQL, and Gemini API. 43 structured specifications developed in Kiro IDE.', contentWidth - 4);
-    proj1Desc.forEach(line => {
-      doc.text(line, margin, y);
-      y += 3.2;
-    });
+    doc.text('Multi-lingual AI healthcare triage platform (Next.js, FastAPI, PostgreSQL, Gemini API)', margin, y + 3);
     doc.setTextColor(green[0], green[1], green[2]);
     doc.setFont('helvetica', 'italic');
-    doc.text('Award: Shell Tameer Awards 2026 - Technology Innovation', margin, y);
+    doc.text('Shell Tameer Awards 2026', margin, y + 6);
     
-    y += 5;
-    
-    // Project 2: National Mart
+    y += 9;
     doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
+    doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
     doc.text('National Mart', margin, y);
-    
-    y += 4;
     doc.setTextColor(40, 40, 40);
-    doc.setFontSize(7.5);
+    doc.setFontSize(7);
     doc.setFont('helvetica', 'normal');
-    const proj2Desc = doc.splitTextToSize('Full-stack e-commerce platform with Google Gemini 2.5 Flash AI integration. Features product catalogue, cart/checkout, order management, admin dashboard, and AI-powered recommendations. Built for AI Seekho 2026.', contentWidth - 4);
-    proj2Desc.forEach(line => {
-      doc.text(line, margin, y);
-      y += 3.2;
-    });
-    doc.text('Live: nationalmart.vercel.app', margin, y);
+    doc.text('E-commerce platform with AI integration (nationalmart.vercel.app)', margin, y + 3);
     
-    y += 5;
+    y += 7;
     
-    // Project 3: YLP 2.0 Hub
-    doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.text('YLP 2.0 Instagram Spotlight Hub', margin, y);
-    
-    y += 4;
-    doc.setTextColor(40, 40, 40);
-    doc.setFontSize(7.5);
-    doc.setFont('helvetica', 'normal');
-    const proj3Desc = doc.splitTextToSize('Social media coordination and content management hub for Combine Foundation YLP 2.0 campus outreach. Aggregates Instagram content, tracks engagement, and surfaces Youth Leader milestones for reporting.', contentWidth - 4);
-    proj3Desc.forEach(line => {
-      doc.text(line, margin, y);
-      y += 3.2;
-    });
-    
-    y += 5;
-    
-    // Project 4: NHS E-book
-    doc.setTextColor(darkPurple[0], darkPurple[1], darkPurple[2]);
-    doc.setFontSize(9);
-    doc.setFont('helvetica', 'bold');
-    doc.text('NHS-Related Digital PDF E-book', margin, y);
-    
-    y += 4;
-    doc.setTextColor(40, 40, 40);
-    doc.setFontSize(7.5);
-    doc.setFont('helvetica', 'normal');
-    const proj4Desc = doc.splitTextToSize('Comprehensive digital PDF e-book covering NHS-related topics with custom-designed cover artwork. Educational resource for nursing students and healthcare professionals.', contentWidth - 4);
-    proj4Desc.forEach(line => {
-      doc.text(line, margin, y);
-      y += 3.2;
-    });
-    
-    y += 5;
-    
-    // Certifications & Awards
+    // Certifications - ultra compact
     doc.setFillColor(purple[0], purple[1], purple[2]);
     doc.rect(margin, y, contentWidth, 6, 'F');
     doc.setTextColor(255, 255, 255);
     doc.setFontSize(10);
     doc.setFont('helvetica', 'bold');
-    doc.text('CERTIFICATIONS & AWARDS', margin + 2, y + 4);
+    doc.text('CERTIFICATIONS', margin + 2, y + 4);
     
-    y += 9;
+    y += 8;
     doc.setTextColor(40, 40, 40);
-    doc.setFontSize(7.5);
+    doc.setFontSize(7);
     doc.setFont('helvetica', 'normal');
     
     const certs = [
-      'Official Appointment Letter - Reporting Officer (YLP 2.0) | Combine Foundation | Aug 5, 2026',
-      'Experience Letter - Youth Leader (YLP 1.0) | Combine Foundation | Aug 2026',
-      'Recommendation Letter | Combine Foundation (Muhammad Umar, Project Coordinator) | Apr 25, 2026',
-      'Webinar Organiser & Speaker - Digital Health and Leadership | Combine Foundation | Apr 15, 2026',
-      'PITP Phase-II Certified Web Developer (12 Jan - 6 Mar 2026) | MUET | Mar 2026',
-      'DigiSkills.pk Freelancing Certification (DSTP 3.0 Batch 02) | DigiSkills.pk | Mar 2026',
-      'Certificate of Leadership, 6-Month Youth Leadership Program | Combine Foundation | 2026'
+      'Reporting Officer Appointment (YLP 2.0) - Aug 2026 | Youth Leader Experience Letter - Aug 2026',
+      'Recommendation Letter - Apr 25, 2026 | Webinar Organiser & Speaker - Apr 15, 2026',
+      'PITP Phase-II Web Developer (Jan-Mar 2026) | DigiSkills Freelancing (DSTP 3.0) - Mar 2026',
+      'Certificate of Leadership, Youth Leadership Program - 2026'
     ];
     
     certs.forEach(cert => {
-      const certLines = doc.splitTextToSize(cert, contentWidth - 4);
-      certLines.forEach(line => {
-        doc.text('• ' + line, margin, y);
-        y += 3.2;
-      });
+      doc.text('• ' + cert, margin, y);
+      y += 3;
     });
     
-    y += 3;
+    y += 5;
     
-    // Footer with QR Code - bottom of page 2
-    const footerY2 = pageHeight - 25;
-    
+    // Footer with QR Code - positioned right after content
     // Light background
     doc.setFillColor(250, 250, 250);
-    doc.rect(0, footerY2, pageWidth, 25, 'F');
+    doc.rect(0, y, pageWidth, 25, 'F');
     
     // QR Code
-    doc.addImage(qrDataURL, 'PNG', margin, footerY2 + 3, 18, 18);
+    const qrDataURL = generateQRCode();
+    doc.addImage(qrDataURL, 'PNG', margin, y + 3, 18, 18);
     
     // Footer text
     doc.setTextColor(60, 60, 60);
     doc.setFontSize(8);
     doc.setFont('helvetica', 'bold');
-    doc.text('Scan to Verify', margin + 22, footerY2 + 8);
+    doc.text('Scan to Verify', margin + 22, y + 8);
     
     doc.setFontSize(7);
     doc.setFont('helvetica', 'normal');
-    doc.text('Visit muhammadsuhail.cv/verify', margin + 22, footerY2 + 12);
-    doc.text('Generated: ' + new Date().toLocaleDateString(), margin + 22, footerY2 + 16);
+    doc.text('Visit muhammadsuhail.cv/verify', margin + 22, y + 12);
+    doc.text('Generated: ' + new Date().toLocaleDateString(), margin + 22, y + 16);
     
-    // Social links - right side (without emojis)
+    // Social links - right side
     doc.setFontSize(7);
-    doc.text('LinkedIn: muhammad-suhail-shaikh-1866ab275', pageWidth - margin - 70, footerY2 + 8);
-    doc.text('GitHub: github.com/Suhailshaikh218', pageWidth - margin - 70, footerY2 + 12);
-    doc.text('Email: mmuhammadsuhail234@gmail.com', pageWidth - margin - 70, footerY2 + 16);
+    doc.text('LinkedIn: muhammad-suhail-shaikh-1866ab275', pageWidth - margin - 70, y + 8);
+    doc.text('GitHub: github.com/Suhailshaikh218', pageWidth - margin - 70, y + 12);
+    doc.text('Email: mmuhammadsuhail234@gmail.com', pageWidth - margin - 70, y + 16);
     
     // Save and close
     doc.save('Muhammad_Suhail_Shaikh_CV.pdf');

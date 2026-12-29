@@ -26,7 +26,7 @@ export function LoadingProvider({ children }: { children: ReactNode }) {
     // Minimum loading time for a smooth experience
     const timer = setTimeout(() => {
       setIsLoading(false)
-    }, 2500)
+    }, 800)
 
     return () => clearTimeout(timer)
   }, [])
@@ -57,13 +57,13 @@ export function LoadingProvider({ children }: { children: ReactNode }) {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
+                transition={{ delay: 0.1, duration: 0.4 }}
                 className="relative z-10 px-6 text-center w-full max-w-md"
               >
                 <motion.h1
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  transition={{ delay: 0.3, duration: 0.6 }}
+                  transition={{ delay: 0.15, duration: 0.4 }}
                   className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold font-display bg-clip-text text-transparent bg-gradient-to-r from-primary-500 via-accent-500 to-primary-500"
                   style={{ 
                     backgroundSize: '200% auto',
@@ -78,7 +78,7 @@ export function LoadingProvider({ children }: { children: ReactNode }) {
               <motion.div
                 initial={{ width: 0 }}
                 animate={{ width: '100%' }}
-                transition={{ duration: 2, ease: 'linear' }}
+                transition={{ duration: 0.7, ease: 'linear' }}
                 className="mt-8 h-1 w-48 rounded-full bg-gradient-to-r from-primary-500 via-accent-500 to-primary-500"
               />
 

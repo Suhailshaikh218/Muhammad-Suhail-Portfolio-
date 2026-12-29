@@ -54,7 +54,7 @@ export function Footer() {
             <div className="flex justify-center md:justify-end gap-4">
               <SocialIcon href={personalInfo.social.github} icon="github" />
               <SocialIcon href={personalInfo.social.linkedin} icon="linkedin" />
-              <SocialIcon href={personalInfo.social.twitter} icon="twitter" />
+              {personalInfo.social.twitter && <SocialIcon href={personalInfo.social.twitter} icon="twitter" />}
             </div>
           </div>
         </div>
